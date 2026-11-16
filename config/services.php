@@ -7,10 +7,8 @@ return [
     | Third Party Services
     |--------------------------------------------------------------------------
     |
-    | This file is for storing the credentials for third party services such
-    | as Mailgun, Postmark, AWS and more. This file provides the de facto
-    | location for this type of information, allowing packages to have
-    | a conventional file to locate the various service credentials.
+    | Tempat menyimpan kredensial layanan pihak ketiga. Nilainya dibaca dari
+    | file .env, jadi kunci rahasia tidak ditulis langsung di kode.
     |
     */
 
@@ -33,6 +31,12 @@ return [
             'bot_user_oauth_token' => env('SLACK_BOT_USER_OAUTH_TOKEN'),
             'channel' => env('SLACK_BOT_USER_DEFAULT_CHANNEL'),
         ],
+    ],
+
+    // API Supplier untuk harga bahan (dipakai SupplierService)
+    'supplier' => [
+        'url' => env('SUPPLIER_URL'),
+        'key' => env('SUPPLIER_API_KEY'),
     ],
 
 ];
