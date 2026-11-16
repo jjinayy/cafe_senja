@@ -11,8 +11,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('stok_masuks', function (Blueprint $table) {
+        Schema::create('stok_masuk', function (Blueprint $table) {
             $table->id();
+            $table->date('tanggal');
+            $table->foreignId('bahan_utama_id')->constrained('bahan_utama');
+            $table->decimal('jumlah', 14, 3);
+            $table->foreignId('manajer_id')->constrained('user');
             $table->timestamps();
         });
     }
@@ -22,6 +26,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('stok_masuks');
+        Schema::dropIfExists('stok_masuk');
     }
 };

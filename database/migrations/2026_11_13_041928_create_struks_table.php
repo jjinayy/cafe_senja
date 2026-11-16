@@ -11,8 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('struks', function (Blueprint $table) {
+        Schema::create('struk', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('orderan_id')->unique()->constrained('orderan')->cascadeOnDelete();
+            $table->string('nomor')->unique();
             $table->timestamps();
         });
     }
@@ -22,6 +24,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('struks');
+        Schema::dropIfExists('struk');
     }
 };

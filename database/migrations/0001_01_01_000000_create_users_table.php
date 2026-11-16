@@ -14,9 +14,12 @@ return new class extends Migration
         Schema::create('users', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->string('email')->unique();
-            $table->timestamp('email_verified_at')->nullable();
+            $table->string('username')->nullable()->unique();
+            $table->string('no_hp', 15)->nullable()->unique();
+            $table->string('email')->nullable()->unique();
             $table->string('password');
+            $table->enum('peran', ['kasir', 'manajer', 'pelanggan']);
+            $table->boolean('wajib_ganti_password')->default(false);
             $table->rememberToken();
             $table->timestamps();
         });

@@ -11,8 +11,13 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('pilihan_menus', function (Blueprint $table) {
+        Schema::create('pilihan_menu', function (Blueprint $table) {
             $table->id();
+            $table->string('nama');
+            $table->string('kategori')->nullable();
+            $table->unsignedInteger('harga_jual');
+            $table->boolean('aktif')->default(true);
+            $table->enum('status_stok', ['tersedia', 'habis'])->default('tersedia');
             $table->timestamps();
         });
     }
@@ -22,6 +27,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('pilihan_menus');
+        Schema::dropIfExists('pilihan_menu');
     }
 };

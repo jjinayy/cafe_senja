@@ -11,8 +11,14 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('detail_orderans', function (Blueprint $table) {
+        Schema::create('detail_orderan', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('orderan_id')->constrained('orderan')->cascadeOnDelete();
+            $table->foreignId('pilihan_menu_id')->constrained('pilihan_menu');
+            $table->string('nama_menu');
+            $table->unsignedInteger('jumlah');
+            $table->unsignedInteger('harga_satuan');
+            $table->unsignedBigInteger('subtotal');
             $table->timestamps();
         });
     }
@@ -22,6 +28,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('detail_orderans');
+        Schema::dropIfExists('detail_orderan');
     }
 };

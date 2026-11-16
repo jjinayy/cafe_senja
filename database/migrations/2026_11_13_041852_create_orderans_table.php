@@ -11,9 +11,18 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('orderans', function (Blueprint $table) {
+        Schema::create('orderan', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('pelanggan_id')->nullable()->constrained('user');
+            $table->foreignId('kasir_id')->nullable()->constrained('user');
+            $table->enum('asal', ['kasir', 'apk']);
+            $table->enum('status', ['baru', 'diproses', 'selesai', 'dibatalkan'])->default('baru');
+            $table->unsignedBigInteger('subtotal');
+            $table->unsignedBigInteger('service_charge');
+            $table->unsignedBigInteger('pajak');
+            $table->unsignedBigInteger('total');
             $table->timestamps();
+
         });
     }
 
@@ -22,6 +31,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('orderans');
+        Schema::dropIfExists('orderan');
     }
 };
