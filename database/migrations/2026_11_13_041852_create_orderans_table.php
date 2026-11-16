@@ -10,21 +10,22 @@ return new class extends Migration
      * Run the migrations.
      */
     public function up(): void
-    {
-        Schema::create('orderan', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('pelanggan_id')->nullable()->constrained('user');
-            $table->foreignId('kasir_id')->nullable()->constrained('user');
-            $table->enum('asal', ['kasir', 'apk']);
-            $table->enum('status', ['baru', 'diproses', 'selesai', 'dibatalkan'])->default('baru');
-            $table->unsignedBigInteger('subtotal');
-            $table->unsignedBigInteger('service_charge');
-            $table->unsignedBigInteger('pajak');
-            $table->unsignedBigInteger('total');
-            $table->timestamps();
-
-        });
-    }
+{
+    Schema::create('orderan', function (Blueprint $table) {
+        $table->id();
+        $table->foreignId('pelanggan_id')->nullable()->constrained('users');
+        $table->foreignId('kasir_id')->nullable()->constrained('users');
+        $table->enum('asal', ['kasir', 'apk']);
+        $table->unsignedTinyInteger('no_meja');
+        $table->enum('metode_bayar', ['tunai', 'qris']);
+        $table->enum('status', ['baru', 'diproses', 'selesai', 'dibatalkan'])->default('baru');
+        $table->unsignedBigInteger('subtotal');
+        $table->unsignedBigInteger('service_charge');
+        $table->unsignedBigInteger('pajak');
+        $table->unsignedBigInteger('total');
+        $table->timestamps();
+    });
+}
 
     /**
      * Reverse the migrations.

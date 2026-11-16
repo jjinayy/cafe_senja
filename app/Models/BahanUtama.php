@@ -2,11 +2,14 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class BahanUtama extends Model
 { 
-    protected $table = 'bahan_utamas';
+    use HasFactory;
+
+    protected $table = 'bahan_utama';
 
     protected $fillable = [ 
         'nama', 'satuan', 'stok', 'batas_minimum', 
