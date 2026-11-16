@@ -2,28 +2,41 @@
 
 namespace App\Http\Requests;
 
-use Illuminate\Contracts\Validation\ValidationRule;
+use App\Models\BahanUtama;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class SimpanBahanRequest extends FormRequest
 {
-    /**
-     * Determine if the user is authorized to make this request.
-     */
     public function authorize(): bool
     {
-        return false;
+        return true; // hak akses sudah dijaga middleware peran:manajer di rute
     }
 
-    /**
-     * Get the validation rules that apply to the request.
-     *
-     * @return array<string, ValidationRule|array<mixed>|string>
-     */
+    // Dijalankan sebelum validasi: buat kunci nama (huruf kecil, tanpa spasi tepi).
+    protected function prepareForValidation(): void
+    {
+        $this->merge([
+            'nama_normal' => BahanUtama::normalkanNama((string) $this->input('nama', '')),
+        ]);
+    }
+
     public function rules(): array
     {
+        $bahan = $this->route('bahan'); // null saat tambah, model BahanUtama saat ubah
+
         return [
-            //
+            'nama' => ['required', 'string', 'max:100'],
+            'nama_normal' => ['required', Rule::unique('bahan_utama', 'nama_normal')->ignore($bahan?->id)],
+            'satuan' => [$bahan ? 'nullable' : 'required', Rule::in(['g', 'ml', 'pcs'])],
+            'batas_minimum' => ['required', 'numeric', 'min:0'],
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'nama_normal.unique' => 'Nama bahan sudah ada. Huruf besar/kecil dan spasi di tepi dianggap sama.',
         ];
     }
 }

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@yield('judul') - Kedai Kopi Senja</title>
+</head>
+<body>
+<nav>
+    @auth
+        <a href="{{ route('manajer.bahan.index') }}">Bahan</a>
+        <form method="POST" action="{{ route('logout') }}" style="display:inline">
+            @csrf
+            <button type="submit">Keluar</button>
+        </form>
+    @endauth
+</nav>
+
+<main>
+    @if (session('sukses'))
+        <p style="color:green">{{ session('sukses') }}</p>
+    @endif
+
+    @if ($errors->any())
+        <ul style="color:red">
+            @foreach ($errors->all() as $pesan)
+                <li>{{ $pesan }}</li>
+            @endforeach
+        </ul>
+    @endif
+
+    @yield('isi')
+</main>
+
+@stack('skrip')
+</body>
+</html>
