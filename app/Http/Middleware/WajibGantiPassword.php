@@ -8,13 +8,21 @@ use Symfony\Component\HttpFoundation\Response;
 
 class WajibGantiPassword
 {
-    /**
-     * Handle an incoming request.
-     *
-     * @param  Closure(Request): (Response)  $next
-     */
     public function handle(Request $request, Closure $next): Response
     {
+        $user = $request->user();
+
+        if ($user && $user->wajib_ganti_password) {
+            if ($request->expectsJson()) {
+                return response()->json([
+                    'pesan' => 'Ganti password sementara dulu.',
+                    'kode' => 'WAJIB_GANTI_PASSWORD',
+                ], 403);
+            }
+
+            return redirect()->route('password.ganti');
+        }
+
         return $next($request);
     }
 }

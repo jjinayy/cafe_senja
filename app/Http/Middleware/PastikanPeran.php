@@ -8,13 +8,14 @@ use Symfony\Component\HttpFoundation\Response;
 
 class PastikanPeran
 {
-    /**
-     * Handle an incoming request.
-     *
-     * @param  Closure(Request): (Response)  $next
-     */
-    public function handle(Request $request, Closure $next): Response
+    public function handle(Request $request, Closure $next, string ...$peran): Response
     {
+        $user = $request->user();
+
+        if (! $user || ! in_array($user->peran, $peran, true)) {
+            abort(403, 'Kamu tidak punya akses ke halaman ini.');
+        }
+
         return $next($request);
     }
 }
