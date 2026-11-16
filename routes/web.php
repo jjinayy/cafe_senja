@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Manajer\MenuController;
 use App\Http\Controllers\Manajer\BahanUtamaController;
 use App\Http\Controllers\LoginController;
 use Illuminate\Support\Facades\Route;
@@ -15,4 +16,5 @@ Route::middleware('auth')->group(function () {
 
 Route::middleware('peran:manajer')->prefix('manajer')->name('manajer.')->group(function () {
     Route::resource('bahan', BahanUtamaController::class)->except('show');
+    Route::resource('menu', MenuController::class)->except('show');
 });

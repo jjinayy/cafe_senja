@@ -9,6 +9,7 @@
 <nav>
     @auth
         <a href="{{ route('manajer.bahan.index') }}">Bahan</a>
+        <a href="{{ route('manajer.menu.index') }}">Menu</a>
         <form method="POST" action="{{ route('logout') }}" style="display:inline">
             @csrf
             <button type="submit">Keluar</button>
