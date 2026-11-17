@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Manajer\StokMasukController;
+use App\Http\Controllers\Manajer\LaporanController;
 use App\Http\Controllers\Kasir\KasirMenuController;
 use App\Http\Controllers\Kasir\KasirOrderanController;
 use App\Http\Controllers\Manajer\ResepController;
@@ -22,6 +24,11 @@ Route::middleware('peran:manajer')->prefix('manajer')->name('manajer.')->group(f
     Route::resource('menu', MenuController::class)->except('show');
     Route::get('menu/{menu}/resep', [ResepController::class, 'edit'])->name('resep.edit');
     Route::put('menu/{menu}/resep', [ResepController::class, 'update'])->name('resep.update');
+    Route::get('laporan/penjualan', [LaporanController::class, 'penjualan'])->name('laporan.penjualan');
+    Route::get('laporan/bahan-menipis', [LaporanController::class, 'bahanMenipis'])->name('laporan.menipis');
+    Route::get('laporan/margin', [LaporanController::class, 'margin'])->name('laporan.margin');
+    Route::get('stok-masuk', [StokMasukController::class, 'index'])->name('stok.index');
+    Route::post('stok-masuk', [StokMasukController::class, 'store'])->name('stok.simpan');
 });
 
 Route::middleware('peran:kasir')->prefix('kasir')->name('kasir.')->group(function () {

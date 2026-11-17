@@ -11,6 +11,10 @@
         @if (auth()->user()->peran === 'manajer')
             <a href="{{ route('manajer.bahan.index') }}">Bahan</a>
             <a href="{{ route('manajer.menu.index') }}">Menu</a>
+            <a href="{{ route('manajer.stok.index') }}">Stok masuk</a>
+            <a href="{{ route('manajer.laporan.penjualan', ['dari' => now()->startOfMonth()->toDateString(), 'sampai' => now()->toDateString()]) }}">Laporan penjualan</a>
+            <a href="{{ route('manajer.laporan.menipis') }}">Bahan menipis</a>
+            <a href="{{ route('manajer.laporan.margin') }}">Margin</a>
         @else
             <a href="{{ route('kasir.orderan') }}">Orderan</a>
             <a href="{{ route('kasir.menu') }}">Menu</a>
