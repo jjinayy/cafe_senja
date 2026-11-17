@@ -19,9 +19,11 @@
         @else
             <a href="{{ route('kasir.orderan') }}">Orderan</a>
             <a href="{{ route('kasir.menu') }}">Menu</a>
+            <a href="{{ route('kasir.pelanggan') }}">Pelanggan</a>
         @endif
         <form method="POST" action="{{ route('logout') }}" style="display:inline">
             @csrf
+                    <a href="{{ route('password.ganti') }}">Ganti password</a>
             <button type="submit">Keluar</button>
         </form>
     @endauth

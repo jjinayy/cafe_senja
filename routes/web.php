@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\PasswordController;
+use App\Http\Controllers\Kasir\KasirPelangganController;
 use App\Http\Controllers\Manajer\DataController;
 use App\Http\Controllers\Manajer\StokMasukController;
 use App\Http\Controllers\Manajer\LaporanController;
@@ -18,6 +20,8 @@ Route::post('/login', [LoginController::class, 'proses']);
 
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [LoginController::class, 'keluar'])->name('logout');
+    Route::get('/ganti-password', [PasswordController::class, 'form'])->name('password.ganti');
+    Route::post('/ganti-password', [PasswordController::class, 'simpan']);
 });
 
 Route::middleware('peran:manajer')->prefix('manajer')->name('manajer.')->group(function () {
@@ -42,4 +46,6 @@ Route::middleware('peran:kasir')->prefix('kasir')->name('kasir.')->group(functio
     Route::patch('/orderan/{orderan}/status', [KasirOrderanController::class, 'ubahStatus'])->name('orderan.status');
     Route::post('/orderan/{orderan}/batal', [KasirOrderanController::class, 'batalkan'])->name('orderan.batal');
     Route::get('/orderan/{orderan}/struk', [KasirOrderanController::class, 'struk'])->name('struk');
+    Route::get('/pelanggan', [KasirPelangganController::class, 'index'])->name('pelanggan');
+    Route::post('/pelanggan/reset-password', [KasirPelangganController::class, 'resetPassword'])->name('reset');
 });
