@@ -25,9 +25,7 @@ class MenuController extends Controller
     {
         $menu = PilihanMenu::create($request->validated());
 
-        // SEMENTARA: kembali ke daftar menu. Setelah halaman resep jadi, ganti dengan:
-        // return redirect()->route('manajer.resep.edit', $menu)->with('sukses', 'Menu ditambahkan. Isi resepnya.');
-        return redirect()->route('manajer.menu.index')->with('sukses', 'Menu ditambahkan.');
+        return redirect()->route('manajer.resep.edit', $menu)->with('sukses', 'Menu ditambahkan. Isi resepnya.');
     }
 
     public function edit(PilihanMenu $menu)

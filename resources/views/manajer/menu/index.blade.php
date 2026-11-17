@@ -15,7 +15,7 @@
             <td>{{ $m->aktif ? 'Ya' : 'Tidak' }}</td>
             <td>{{ $m->resep_count }}</td>
             <td>
-                {{-- SEMENTARA: tombol Resep ditambahkan setelah halaman resep jadi --}}
+                <a href="{{ route('manajer.resep.edit', $m) }}">Resep</a>
                 <a href="{{ route('manajer.menu.edit', $m) }}">Ubah</a>
                 <form method="POST" action="{{ route('manajer.menu.destroy', $m) }}" style="display:inline"
                       onsubmit="return confirm('Hapus menu ini?')">
