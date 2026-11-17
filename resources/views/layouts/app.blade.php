@@ -15,6 +15,7 @@
             <a href="{{ route('manajer.laporan.penjualan', ['dari' => now()->startOfMonth()->toDateString(), 'sampai' => now()->toDateString()]) }}">Laporan penjualan</a>
             <a href="{{ route('manajer.laporan.menipis') }}">Bahan menipis</a>
             <a href="{{ route('manajer.laporan.margin') }}">Margin</a>
+            <a href="{{ route('manajer.data') }}">Data dan harga</a>
         @else
             <a href="{{ route('kasir.orderan') }}">Orderan</a>
             <a href="{{ route('kasir.menu') }}">Menu</a>

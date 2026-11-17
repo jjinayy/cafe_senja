@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Manajer\DataController;
 use App\Http\Controllers\Manajer\StokMasukController;
 use App\Http\Controllers\Manajer\LaporanController;
 use App\Http\Controllers\Kasir\KasirMenuController;
@@ -29,6 +30,9 @@ Route::middleware('peran:manajer')->prefix('manajer')->name('manajer.')->group(f
     Route::get('laporan/margin', [LaporanController::class, 'margin'])->name('laporan.margin');
     Route::get('stok-masuk', [StokMasukController::class, 'index'])->name('stok.index');
     Route::post('stok-masuk', [StokMasukController::class, 'store'])->name('stok.simpan');
+    Route::get('data', [DataController::class, 'index'])->name('data');
+    Route::post('data/impor', [DataController::class, 'impor'])->name('data.impor');
+    Route::post('data/sinkron-harga', [DataController::class, 'sinkronHarga'])->name('data.sinkron');
 });
 
 Route::middleware('peran:kasir')->prefix('kasir')->name('kasir.')->group(function () {
