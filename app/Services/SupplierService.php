@@ -14,7 +14,7 @@ class SupplierService
             $respons = Http::withHeaders(['X-API-Key' => config('services.supplier.key')])
                 ->acceptJson()
                 ->timeout(5)
-                ->get(rtrim((string) config('services.supplier.url'), '/').'/harga');
+                ->get(rtrim((string) config('services.supplier.url'), '/').'/harga-bahan');
         } catch (ConnectionException $e) {
             return null;
         }

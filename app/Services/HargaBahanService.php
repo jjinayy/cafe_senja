@@ -32,12 +32,12 @@ class HargaBahanService
         $kunciBahan = BahanUtama::all()
             ->mapWithKeys(fn ($b) => [$b->id => PencocokNama::kunci($b->nama)])->all();
 
-        foreach ($harga as $item) {
+                foreach ($harga as $item) {
             $id = PencocokNama::cocokkan((string) ($item['nama'] ?? ''), $kunciBahan);
 
-            if ($id !== null && is_numeric($item['harga'] ?? null)) {
+            if ($id !== null && is_numeric($item['harga_per_satuan'] ?? null)) {
                 BahanUtama::whereKey($id)->update([
-                    'harga_per_satuan' => $item['harga'],
+                    'harga_per_satuan' => $item['harga_per_satuan'],
                     'harga_diperbarui_pada' => now(),
                 ]);
             }
