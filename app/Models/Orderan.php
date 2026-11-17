@@ -25,23 +25,28 @@ class Orderan extends Model
     ];
 
     public function detail()
-    {
-        return $this->hasMany(PemakaianBahan::class);
-    }
+{
+    return $this->hasMany(DetailOrderan::class);
+}
 
-    public function struk()
-    {
-        return $this->hasOne(Struk::class);
-    }
+public function pemakaian()
+{
+    return $this->hasMany(PemakaianBahan::class);
+}
 
-    public function pelanggan()
-    {
-        return $this->belongsTo(User::class, 'pelanggan_id');
-    }
+public function struk()
+{
+    return $this->hasOne(Struk::class);
+}
 
-    public function kasir()
-    {
-        return $this->belongsTo(User::class, 'kasir_id');
-    }
+public function pelanggan()
+{
+    return $this->belongsTo(User::class, 'pelanggan_id');
+}
+
+public function kasir()
+{
+    return $this->belongsTo(User::class, 'kasir_id');
+}
     //
 }

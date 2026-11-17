@@ -2,28 +2,23 @@
 
 namespace App\Http\Requests;
 
-use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
 class BuatOrderanRequest extends FormRequest
 {
-    /**
-     * Determine if the user is authorized to make this request.
-     */
     public function authorize(): bool
     {
-        return false;
+        return true; // hak akses dijaga middleware di rute
     }
 
-    /**
-     * Get the validation rules that apply to the request.
-     *
-     * @return array<string, ValidationRule|array<mixed>|string>
-     */
     public function rules(): array
     {
         return [
-            //
+            'no_meja' => ['required', 'integer', 'between:1,10'],
+            'metode_bayar' => ['required', 'in:tunai,qris'],
+            'items' => ['required', 'array', 'min:1'],
+            'items.*.menu_id' => ['required', 'integer', 'exists:pilihan_menu,id'],
+            'items.*.jumlah' => ['required', 'integer', 'min:1'],
         ];
     }
 }

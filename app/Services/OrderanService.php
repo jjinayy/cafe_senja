@@ -107,10 +107,16 @@ class OrderanService
                 'status' => 'baru',
             ] + AturanPesanan::hitungBiaya($subtotal));
 
-            $orderan->detail()->createMany($baris);
+                 $orderan->detail()->createMany($baris);
+
             foreach ($butuh as $bahanId => $jumlah) {
-                $orderan->pemakaian()->create(['bahan_utama_id' => $bahanId, 'jumlah' => $jumlah]);
+                DB::table('pemakaian_bahan')->insert([
+                    'orderan_id' => $orderan->id,
+                    'bahan_utama_id' => $bahanId,
+                    'jumlah' => $jumlah,
+                ]);
             }
+
             $orderan->struk()->create([
                 'nomor' => 'STR-'.now()->format('Ymd').'-'.str_pad((string) $orderan->id, 5, '0', STR_PAD_LEFT),
             ]);

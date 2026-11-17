@@ -11,14 +11,9 @@ class PemakaianBahan extends Model
 
     protected $table = 'pemakaian_bahan';
 
-    protected $fillable = [
-        'orderan_id',
-        'bahan_utama_id',
-        'jumlah'
-    ];
-
-    //Tabel pemakaian_bahan tidak punya created_at dan updated_at.
     public $timestamps = false;
+
+    protected $fillable = ['orderan_id', 'bahan_utama_id', 'jumlah'];
 
     public function orderan()
     {

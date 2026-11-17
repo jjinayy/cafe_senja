@@ -8,8 +8,13 @@
 <body>
 <nav>
     @auth
-        <a href="{{ route('manajer.bahan.index') }}">Bahan</a>
-        <a href="{{ route('manajer.menu.index') }}">Menu</a>
+        @if (auth()->user()->peran === 'manajer')
+            <a href="{{ route('manajer.bahan.index') }}">Bahan</a>
+            <a href="{{ route('manajer.menu.index') }}">Menu</a>
+        @else
+            <a href="{{ route('kasir.orderan') }}">Orderan</a>
+            <a href="{{ route('kasir.menu') }}">Menu</a>
+        @endif
         <form method="POST" action="{{ route('logout') }}" style="display:inline">
             @csrf
             <button type="submit">Keluar</button>
