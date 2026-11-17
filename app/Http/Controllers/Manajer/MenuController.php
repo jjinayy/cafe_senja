@@ -49,6 +49,6 @@ class MenuController extends Controller
 
         $menu->delete(); // baris resep ikut terhapus (cascade)
 
-        return redirect()->route('manajer.menu.index')->with('sukses', 'Menu dihapus.');
+            return redirect()->route('manajer.menu.index')->with('sukses', 'Menu ditambahkan. Atur resepnya di halaman Resep.');
     }
 }

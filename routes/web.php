@@ -27,6 +27,7 @@ Route::middleware('auth')->group(function () {
 Route::middleware('peran:manajer')->prefix('manajer')->name('manajer.')->group(function () {
     Route::resource('bahan', BahanUtamaController::class)->except('show');
     Route::resource('menu', MenuController::class)->except('show');
+    Route::get('resep', [ResepController::class, 'index'])->name('resep.index');
     Route::get('menu/{menu}/resep', [ResepController::class, 'edit'])->name('resep.edit');
     Route::put('menu/{menu}/resep', [ResepController::class, 'update'])->name('resep.update');
     Route::get('laporan/penjualan', [LaporanController::class, 'penjualan'])->name('laporan.penjualan');

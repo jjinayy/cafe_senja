@@ -33,7 +33,7 @@
 
     <p><button type="button" id="tambah-baris">+ Tambah bahan</button></p>
     <button type="submit">Simpan resep</button>
-    <a href="{{ route('manajer.menu.index') }}">Batal</a>
+    <a href="{{ route('manajer.resep.index') }}">Batal</a>
 </form>
 
 <template id="baris-baru">

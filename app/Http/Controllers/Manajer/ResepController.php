@@ -11,6 +11,13 @@ use Illuminate\Support\Facades\DB;
 
 class ResepController extends Controller
 {
+        public function index()
+    {
+        return view('manajer.resep.index', [
+            'daftar' => PilihanMenu::with('resep.bahanUtama')->orderBy('nama')->get(),
+        ]);
+    }
+
     public function edit(PilihanMenu $menu)
     {
         return view('manajer.resep.form', [
@@ -36,6 +43,6 @@ class ResepController extends Controller
             $status->segarkan();
         });
 
-        return redirect()->route('manajer.menu.index')->with('sukses', 'Resep disimpan.');
+             return redirect()->route('manajer.resep.index')->with('sukses', 'Resep disimpan.');
     }
 }
