@@ -13,11 +13,15 @@ class LaporanController extends Controller
 {
     public function penjualan(Request $request)
     {
+                $request->merge([
+            'dari' => $request->input('dari') ?: now()->startOfMonth()->toDateString(),
+            'sampai' => $request->input('sampai') ?: now()->toDateString(),
+        ]);
+
         $data = $request->validate([
             'dari' => ['required', 'date'],
             'sampai' => ['required', 'date', 'after_or_equal:dari'],
         ]);
-
         // Angka diambil dari detail_orderan (salinan saat transaksi), bukan dari pilihan_menu.
         $baris = DetailOrderan::query()
             ->join('orderan', 'orderan.id', '=', 'detail_orderan.orderan_id')

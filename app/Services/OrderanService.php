@@ -68,13 +68,26 @@ class OrderanService
                 ->lockForUpdate()->get()->keyBy('id');
             $stok = $bahan->map(fn ($b) => (float) $b->stok)->all();
 
-            $kurang = AturanPesanan::cariKekurangan($butuh, $stok);
+                        $kurang = AturanPesanan::cariKekurangan($butuh, $stok);
             if ($kurang) {
                 $detail = [];
-                foreach ($kurang as $bahanId => $k) {
-                    $detail[] = ['bahan' => $bahan[$bahanId]->nama, 'satuan' => $bahan[$bahanId]->satuan] + $k;
+                $ringkas = [];
+                foreach (array_keys($kurang) as $bahanId) {
+                    $nama = $bahan[$bahanId]->nama;
+                    $satuan = $bahan[$bahanId]->satuan;
+                    $perlu = (float) $butuh[$bahanId];
+                    $ada = (float) $stok[$bahanId];
+
+                    $detail[] = [
+                        'bahan' => $nama,
+                        'satuan' => $satuan,
+                        'butuh' => $perlu,
+                        'tersedia' => $ada,
+                        'kurang' => $perlu - $ada,
+                    ];
+                    $ringkas[] = "{$nama} (butuh ".round($perlu, 2)." {$satuan}, tersedia ".round($ada, 2)." {$satuan})";
                 }
-                throw new AturanBisnisException('Stok bahan tidak cukup.', $detail);
+                throw new AturanBisnisException('Stok bahan tidak cukup: '.implode('; ', $ringkas).'.', $detail);
             }
 
             // 4. Potong stok: takaran resep x porsi.
