@@ -25,7 +25,8 @@ class MenuController extends Controller
     {
         $menu = PilihanMenu::create($request->validated());
 
-                return redirect()->route('manajer.menu.index')->with('sukses', 'Menu ditambahkan. Atur resepnya di halaman Resep.');
+        return redirect()->route('manajer.resep.edit', $menu)
+            ->with('sukses', 'Menu ditambahkan. Sekarang isi resepnya.');
     }
 
     public function edit(PilihanMenu $menu)
@@ -49,6 +50,6 @@ class MenuController extends Controller
 
         $menu->delete(); // baris resep ikut terhapus (cascade)
 
-            return redirect()->route('manajer.menu.index')->with('sukses', 'Menu ditambahkan. Atur resepnya di halaman Resep.');
+        return redirect()->route('manajer.menu.index')->with('sukses', 'Menu dihapus.');
     }
 }
