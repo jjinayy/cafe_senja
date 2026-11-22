@@ -1,59 +1,71 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+## 1. Ringkasan 
+Kak Rani seseorang pemilik cafe "Kedai Kopi Senja". Ia mempunyai keinginan untuk membuat website dan APK untuk usahanya, bertujuan untuk memudahkan sistem pemesanan cafe nya. Saya membuat  sistem sesuai dengan keinginan client. Web desktop untuk staf : Manajer & Kasir. Manajer bisa mengakses (bahan, menu, resep, stok masuk, laporan, impor CSV, harga supplier) dan Kasir mengakses (pesanan, status, struk, reset password pelanggan).
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
 
-## About Laravel
+## 2. Teknologi 
+PHP dengan Laravel 12, MYSQL database = cafe_senja, Blade dan Tailwind CSS lewat Vite, tidak ada teknologi APK karena APK tidak dibuat. Saya memilih teknologi ini karena yang sudah dipelajari adalah teknologi ini, supaya saya paham saya menggunakkan teknologi ini.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 3. Cara Menjalankan Server
+Pastikan MYSQL (XAMPP) sudah manyala dan "npm run build" juga sudah di jalankan supaya tampilan CSS muncul. Lalu, "php artisan serve" dan buka di browser "http://127.0.0.1:8000".
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
-## Learning Laravel
+## 4. Cara Memasang APK
+Tidak ada cara untuk memasang APK karena APK tidak dibuat. Waktu tidak cukup untuk melanjutkan ke APK.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## 5. Akun Uji 
+USERNAME : kasir01
+NAME : Kasir Uji
+PW : Kasir#2026
 
-## Laravel Sponsors
+USERNAME : manajer01
+NAME : Manajer Uji 
+PW : Manajer#2026
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
 
-### Premium Partners
+## 6. Letak Berkas 
+Migrasi : database/migrations (php artisan migrate)
+CSV data awal : database/data-awal (php artisan impor:data-awal atau lewat halaman Data dan harga di manajer)
+Seeder akun database/seeders/AkunStafSeeder.php, PelangganSeeder.php (php artisan db:seed)
+Seeder data demo : database/seeders/DemoSeeder.php (php artisan db:seed --class=DemoSeeder) sesudah impor CSV
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+Bahan yang disiapkan seeder demo : stok Susu UHT menjadi 0,3 liter (300 ml), dan seeder aman dijalankan ulang.
 
-## Contributing
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## 7. Keputusan Anda
+Format nomor HP pelanggan : Diawali 08, lalu 8 sampai 13 angka (total 10-15 digit) huruf atau angka kurang dari 10 digit ditolak. Ini mengikuti aturan soal dan dengan batas yang masuk akal. 
+Cara meyimpan harga transaksi : Nama menu, harga satuan, dan subtotal disalin ke detail_orderan saat pesanan dibuat. Supaya struk dan laporan pesanan yang lama tidak berubah saat harga menu berubah.
+Pencocokan nama bahan salah ketik di resep.csv : Nama di normalkan dan di sesuaikan dengan isi yang ada di data. Ini bertujuan supaya tidak ada masalah dalam menautkan bahan.
+Bahan di resep yang tidak terdaftar di bahan.csv : Tidak diimpor dan dilaporkan di halaman hasil impor. Ini menyesuaikan dengan aturan soal.
+Batas minimum awal : 0 untuk semua bahan setelah impor. Ini menyesuaikan dengan aturan soal.
+Nomor meja : Kasir juga mengisi nomor meja 1-10. Kasir memerlukan memilih nomor meja untuk menyiapkan pesanan.
+Kategori menu : Disimpan sebagai teks pada tabel menu. Karena master_kategori_menu.csv tidak diwajibkan sebagai tabel sendiri.
+Reset passsword pelanggan oleh kasir : Kasir memasukkan nomor HP; sistem membuat password sementara 8 karakter, menandai wajib ganti, dan mengeluarkan semua token. Ini menyesuaikan dengan aturan soal 
+Cara menangani supplier gagal : Semua kegagalan menghasilkan fallback ke harga terakhir. Supaya sistem tetap berfungsi saat layanan mati atau API key salah.
 
-## Code of Conduct
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## 8. Lembar Self Cek
+Butir 01 = YA
+Butir 02 = YA
+Butir 03 = YA
+Butir 04 = YA
+Butir 05 = YA
+Butir 06 = YA
+Butir 07 = YA
+Butir 08 = YA
+Butir 08 = YA
+Butir 09 = YA
+Butir 10 = YA
+Butir 11 = YA
+Butir 12 = TIDAK 
+Butir 13 = TIDAK 
+Butir 14 = TIDAK
 
-## Security Vulnerabilities
+## 9. Belum Selesai/Keterbatasan 
+APK tidak dibuat karena keterbatasan waktu 
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## 10. Referensi dan Bantuan 
+- Dokumentasi Laravel 12 (laravel.com/docs/12.x): untuk migrasi, validasi, middleware, dan seeder.
+- Dokumentasi Tailwind CSS (tailwindcss.com/docs): untuk tampilan.
+- Asisten AI (Claude): saya pakai untuk menjelaskan konsep, memberi contoh kode, dan membantu mencari penyebab error. Kode yang saya terima saya tulis sendiri ke proyek, saya uji di laptop saya, dan sebagian saya perbaiki setelah muncul error.
